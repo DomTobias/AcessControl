@@ -1,0 +1,23 @@
+{
+  "sip": {
+    "server": "192.168.10.5",
+    "port": 5060,
+    "transport": "tcp",
+    "extension": "101",
+    "authId": "AUTH_ID_GERADO_PELO_3CX",
+    "password": "SENHA_SIP_GERADA_PELO_3CX"
+  },
+  "sector": { "name": "Recursos Humanos", "short": "RH" },
+  "door": {
+    "name": "Porta do RH",
+    "location": "Bloco Administrativo · 1º andar",
+    "readerLabel": "Vídeo porteiro Intelbras",
+    "readerHost": "192.168.10.31",
+    "readerProbePort": 80,
+    "lockLabel": "Fechadura eletroímã",
+    "lockDetail": "Relé 1 · acionamento",
+    "cameraLabel": "CAM · Porta do RH"
+  },
+  "dtmf": { "code": "CODIGO_CADASTRADO_NO_LEITOR", "mode": "rfc2833" },
+  "app": { "password": "Rh", "ringTimeoutSec": 30 }
+}

@@ -1,0 +1,55 @@
+{
+  "color": {
+    "bg": "#0E1014",
+    "bgCall": "#0A0C0F",
+    "surface": "#161A20",
+    "surfaceAlt": "#1F242C",
+    "border": "#232830",
+    "borderStrong": "#2A3038",
+    "text": "#E8EAED",
+    "textMuted": "#9AA1AC",
+    "textSoft": "#B6BCC6",
+    "green": "#22C55E",
+    "onGreen": "#06140B",
+    "greenSoft": "#13261A",
+    "greenText": "#4ADE80",
+    "red": "#EF4444",
+    "redSoft": "#2A1416",
+    "redText": "#F87171",
+    "amber": "#FBBF24",
+    "amberSoft": "#2E2410"
+  },
+  "font": {
+    "body": "Inter",
+    "heading": "Space Grotesk",
+    "mono": "JetBrains Mono"
+  },
+  "fontSize": {
+    "caption": 12,
+    "body": 14,
+    "bodyLarge": 15,
+    "button": 16,
+    "buttonPrimary": 18,
+    "title": 26,
+    "callTitle": 32
+  },
+  "radius": {
+    "field": 14,
+    "card": 16,
+    "cardLarge": 20,
+    "video": 22,
+    "sheet": 26,
+    "pill": 999
+  },
+  "size": {
+    "touchMin": 44,
+    "buttonHeight": 56,
+    "buttonPrimaryHeight": 70,
+    "callButton": 80,
+    "videoHeight": 300
+  },
+  "screen": {
+    "referenceWidth": 390,
+    "referenceHeight": 844
+  }
+}

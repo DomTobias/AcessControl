@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Somente no build de debug: dispara uma chamada simulada por ADB (teste em segundo plano/bloqueado). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="br.com.accesscontrol.debug.DebugSimulateReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

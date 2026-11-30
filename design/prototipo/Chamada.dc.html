@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Access Control — Chamada recebida</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D10}
+a{color:#22C55E}a:hover{color:#4ADE80}
+button{font-family:inherit}
+@keyframes acring{0%{transform:scale(.85);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+@keyframes acshake{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(-14deg)}20%,40%{transform:rotate(14deg)}50%{transform:rotate(0)}}
+@keyframes acblink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes acscan{0%{transform:translateY(-40px)}100%{transform:translateY(300px)}}
+@keyframes aclevel{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0A0C0F; color: #E8EAED; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div style="position: absolute; top: 120px; left: 50%; width: 600px; height: 600px; margin-left: -300px; border-radius: 50%; background: radial-gradient(circle, rgba(34,197,94,0.12) 0%, rgba(34,197,94,0) 60%)" aria-hidden="true"></div>
+
+  <sc-if value="{{ ringing }}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; padding: 18px 18px 30px; gap: 14px; position: relative">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <div style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9AA1AC">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
+          Chamada de vídeo porteiro
+        </div>
+        <button type="button" onClick="{{ toggleSound }}" aria-label="{{ soundLabel }}" style="height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid {{ soundBd }}; background: {{ soundBg }}; color: {{ soundFg }}; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600">
+          <sc-if value="{{ soundOn }}" hint-placeholder-val="{{ false }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"></path></svg>
+          </sc-if>
+          <sc-if value="{{ soundOff }}" hint-placeholder-val="{{ true }}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M23 9l-6 6M17 9l6 6"></path></svg>
+          </sc-if>
+          {{ soundLabel }}
+        </button>
+      </div>
+
+      <div style="height: 300px; border-radius: 22px; background: #050607; border: 1px solid #232830; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at 50% 35%, #1B2028 0%, #08090B 70%)" aria-hidden="true"></div>
+        <div style="position: absolute; top: 0; left: 0; right: 0; height: 40px; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.035) 50%, rgba(255,255,255,0) 100%); animation: acscan 3.5s linear infinite" aria-hidden="true"></div>
+        <svg width="190" height="210" viewBox="0 0 190 210" style="position: relative" role="img" aria-label="Imagem ao vivo da câmera da Porta do RH">
+          <circle cx="95" cy="72" r="40" fill="#2A3038"></circle>
+          <path d="M18 210c0-48 34-86 77-86s77 38 77 86z" fill="#232830"></path>
+        </svg>
+        <div style="position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 6px; background: rgba(239,68,68,0.2); font-size: 11px; font-weight: 700; color: #FCA5A5; letter-spacing: 0.6px">
+          <span style="width: 6px; height: 6px; border-radius: 50%; background: #EF4444; animation: acblink 1s infinite" aria-hidden="true"></span>AO VIVO
+        </div>
+        <span style="position: absolute; top: 13px; right: 12px; font-size: 11px; color: #C9CED6; font-family: 'JetBrains Mono', monospace; background: rgba(0,0,0,0.45); padding: 3px 7px; border-radius: 6px">{{ clock }}</span>
+        <div style="position: absolute; bottom: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 11px; color: #C9CED6; font-family: 'JetBrains Mono', monospace; background: rgba(0,0,0,0.45); padding: 3px 7px; border-radius: 6px">CAM · Porta do RH</span>
+          <sc-if value="{{ listen }}" hint-placeholder-val="{{ false }}">
+            <span style="display: flex; align-items: flex-end; gap: 3px; height: 16px; padding: 4px 8px; background: rgba(0,0,0,0.45); border-radius: 6px" aria-label="Áudio do porteiro ativo">
+              <span style="width: 3px; height: 14px; background: #4ADE80; border-radius: 2px; transform-origin: bottom; animation: aclevel .7s ease-in-out infinite"></span>
+              <span style="width: 3px; height: 14px; background: #4ADE80; border-radius: 2px; transform-origin: bottom; animation: aclevel .9s ease-in-out .15s infinite"></span>
+              <span style="width: 3px; height: 14px; background: #4ADE80; border-radius: 2px; transform-origin: bottom; animation: aclevel .6s ease-in-out .3s infinite"></span>
+              <span style="width: 3px; height: 14px; background: #4ADE80; border-radius: 2px; transform-origin: bottom; animation: aclevel .8s ease-in-out .1s infinite"></span>
+            </span>
+          </sc-if>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.4px">Porta do RH</h1>
+          <span style="font-size: 13px; color: #B6BCC6">Vídeo porteiro Intelbras → ramal 101</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #4ADE80"><span style="width: 6px; height: 6px; border-radius: 50%; background: #22C55E; animation: acblink 1s infinite" aria-hidden="true"></span>Chamando</span>
+          <span style="font-size: 12px; color: #9AA1AC; font-family: 'JetBrains Mono', monospace">expira em {{ secs }} s</span>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <button type="button" onClick="{{ toggleListen }}" aria-pressed="{{ listen }}" style="height: 52px; border-radius: 16px; border: 1px solid {{ lBd }}; background: {{ lBg }}; color: {{ lFg }}; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0118 0v2"></path><path d="M21 15a2 2 0 01-2 2h-1v-6h1a2 2 0 012 2zM3 15a2 2 0 002 2h1v-6H5a2 2 0 00-2 2z"></path></svg>
+          {{ lLabel }}
+        </button>
+        <button type="button" onClick="{{ toggleTalk }}" aria-pressed="{{ talk }}" style="height: 52px; border-radius: 16px; border: 1px solid {{ tBd }}; background: {{ tBg }}; color: {{ tFg }}; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 600">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0014 0M12 17v4"></path></svg>
+          {{ tLabel }}
+        </button>
+      </div>
+
+      <div style="flex-grow: 1"></div>
+
+      <div style="width: 100%; display: flex; justify-content: space-around; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <button type="button" onClick="{{ deny }}" aria-label="Recusar" style="width: 80px; height: 80px; border: 0; border-radius: 50%; background: #EF4444; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 26px rgba(239,68,68,0.35)">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+          </button>
+          <span style="font-size: 14px; font-weight: 600; color: #FCA5A5">Recusar</span>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+          <button type="button" onClick="{{ askOpen }}" aria-label="Abrir porta" style="width: 80px; height: 80px; border: 0; border-radius: 50%; background: #22C55E; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 26px rgba(34,197,94,0.4)">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#06140B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="animation: acshake 1.4s ease-in-out infinite" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 017.8-1.2"></path></svg>
+          </button>
+          <span style="font-size: 14px; font-weight: 600; color: #86EFAC">Abrir porta</span>
+        </div>
+      </div>
+
+      <p style="margin: 6px 0 0; font-size: 12px; color: #7C8491; text-align: center">Toque de celular + voz “Tem alguém na portaria”</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 28px; text-align: center; position: relative">
+      <div style="width: 104px; height: 104px; border-radius: 50%; background: {{ res.bg }}; border: 2px solid {{ res.fg }}; display: flex; align-items: center; justify-content: center">
+        <sc-if value="{{ res.isOk }}" hint-placeholder-val="{{ true }}">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+        </sc-if>
+        <sc-if value="{{ res.isNo }}" hint-placeholder-val="{{ false }}">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F87171" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </sc-if>
+        <sc-if value="{{ res.isExp }}" hint-placeholder-val="{{ false }}">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2.5 1.5M9.5 2.5h5"></path></svg>
+        </sc-if>
+      </div>
+      <h2 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700; color: {{ res.fg }}">{{ res.title }}</h2>
+      <p style="margin: 0; font-size: 14px; color: #B6BCC6; line-height: 1.5">{{ res.text }}</p>
+      <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 12px">
+        <a href="Inicio.dc.html" style="height: 54px; border-radius: 16px; background: #1F242C; border: 1px solid #2A3038; color: #E8EAED; font-size: 15px; font-weight: 600; text-decoration: none; display: flex; align-items: center; justify-content: center">Voltar ao início</a>
+        <button type="button" onClick="{{ reset }}" style="height: 48px; border: 0; background: transparent; color: #4ADE80; font-size: 14px; font-weight: 600; cursor: pointer">Simular nova chamada</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(5,6,8,0.72); display: flex; flex-direction: column; justify-content: flex-end">
+      <div role="dialog" aria-label="Confirmar abertura" style="background: #161A20; border-top: 1px solid #2A3038; border-radius: 26px 26px 0 0; padding: 12px 22px 30px; display: flex; flex-direction: column; gap: 18px">
+        <div style="width: 40px; height: 4px; border-radius: 2px; background: #3A414B; align-self: center" aria-hidden="true"></div>
+        <div style="display: flex; align-items: center; gap: 14px">
+          <div style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: #13261A; display: flex; align-items: center; justify-content: center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 18px; font-weight: 700">Confirmar abertura?</span>
+            <span style="font-size: 13px; color: #B6BCC6">A <b style="color: #E8EAED">Porta do RH</b> será liberada.</span>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <button type="button" onClick="{{ cancel }}" style="height: 56px; border: 1px solid #2A3038; border-radius: 16px; background: #1F242C; color: #E8EAED; font-size: 15px; font-weight: 600; cursor: pointer">Cancelar</button>
+          <button type="button" onClick="{{ confirm }}" style="height: 56px; border: 0; border-radius: 16px; background: #22C55E; color: #06140B; font-size: 15px; font-weight: 800; cursor: pointer">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"toque":{"editor":"int","default":30,"min":10,"max":120,"step":5,"unit":"s"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { phase: 'ringing', left: this.total(), sound: false, listen: false, talk: false }; this.tids = []; }
+  total() { return this.props.toque ?? 30; }
+
+  /* ---------- Toque exclusivo do app (Web Audio) + voz (Speech Synthesis) ---------- */
+  isRinging() { const ph = this.state.phase; return ph === 'ringing' || ph === 'confirm'; }
+  ctx() {
+    if (!this.ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      this.ac = new AC();
+    }
+    return this.ac;
+  }
+  bell(ctx, t, freq, dur, vol) {
+    [[1, vol], [2, vol * 0.25], [3.01, vol * 0.08]].forEach(([mult, v]) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = mult === 1 ? 'triangle' : 'sine';
+      o.frequency.setValueAtTime(freq * mult, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+  }
+  trill(ctx, t, dur, vol) {
+    // "trrrrim" clássico de telefone: dois tons trinando a 20 Hz
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+    env.gain.setValueAtTime(vol, t + dur - 0.05);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    env.connect(ctx.destination);
+    const am = ctx.createGain();
+    am.gain.value = 0.5;
+    const lfo = ctx.createOscillator();
+    const depth = ctx.createGain();
+    lfo.type = 'square'; lfo.frequency.value = 20; depth.gain.value = 0.5;
+    lfo.connect(depth); depth.connect(am.gain);
+    am.connect(env);
+    [[1000, 0.6], [1250, 0.45]].forEach(([f, lvl]) => {
+      const o = ctx.createOscillator();
+      const og = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f; og.gain.value = lvl;
+      o.connect(og); og.connect(am);
+      o.start(t); o.stop(t + dur + 0.05);
+    });
+    lfo.start(t); lfo.stop(t + dur + 0.05);
+  }
+  chime() {
+    // Toque de celular tradicional: trrrim · trrrim
+    const ctx = this.ctx(); if (!ctx) return;
+    const t = ctx.currentTime + 0.03;
+    this.trill(ctx, t, 0.9, 0.3);
+    this.trill(ctx, t + 1.15, 0.9, 0.3);
+  }
+  speak() {
+    const ss = window.speechSynthesis; if (!ss) return;
+    try {
+      ss.cancel();
+      const u = new SpeechSynthesisUtterance('Tem alguém na portaria');
+      u.lang = 'pt-BR'; u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      const v = (ss.getVoices() || []).find((x) => /pt(-|_)BR/i.test(x.lang)) || (ss.getVoices() || []).find((x) => /^pt/i.test(x.lang));
+      if (v) u.voice = v;
+      ss.speak(u);
+    } catch (e) {}
+  }
+  later(fn, ms) { this.tids.push(setTimeout(fn, ms)); }
+  stopRing() {
+    this.tids.forEach(clearTimeout); this.tids = [];
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  cycle() {
+    if (!this.state.sound || !this.isRinging()) return;
+    // ciclo: trrrim · trrrim · voz · pausa (≈ 5 s no total)
+    this.chime();
+    this.later(() => { if (this.state.sound && this.isRinging()) this.speak(); }, 2400);
+    this.later(() => this.cycle(), 5000);
+  }
+  startRing() {
+    this.stopRing();
+    const ctx = this.ctx();
+    const go = () => this.setState({ sound: true }, () => this.cycle());
+    if (ctx && ctx.state === 'suspended') ctx.resume().then(go).catch(() => {});
+    else go();
+  }
+  toggleSound() {
+    if (this.state.sound) { this.stopRing(); this.setState({ sound: false }); }
+    else this.startRing();
+  }
+
+  componentDidMount() {
+    // tenta tocar sozinho; se o navegador bloquear, o botão "Ativar som" aparece
+    const ctx = this.ctx();
+    if (ctx) ctx.resume().then(() => { if (ctx.state === 'running') this.startRing(); }).catch(() => {});
+    this.timer = setInterval(() => {
+      const ph = this.state.phase;
+      if (ph !== 'ringing' && ph !== 'confirm') return;
+      const left = this.state.left - 1;
+      if (left <= 0) { this.stopRing(); this.setState({ left: 0, phase: 'missed' }); }
+      else this.setState({ left });
+    }, 1000);
+  }
+  componentWillUnmount() {
+    clearInterval(this.timer); this.stopRing();
+    try { this.ac && this.ac.close(); } catch (e) {}
+  }
+  renderVals() {
+    const { phase, left } = this.state;
+    const RES = {
+      released: { isOk: true,  title: 'Porta liberada', text: 'Comando de abertura enviado ao vídeo porteiro da Porta do RH.', bg: '#13261A', fg: '#4ADE80' },
+      denied:   { isNo: true,  title: 'Acesso recusado', text: 'A chamada foi encerrada e a Porta do RH permaneceu travada.', bg: '#2A1416', fg: '#F87171' },
+      missed:   { isExp: true, title: 'Chamada não atendida', text: 'A solicitação da Porta do RH expirou. A porta permaneceu travada.', bg: '#22262D', fg: '#C9CED6' }
+    };
+    const on = this.state.sound;
+    const { listen, talk } = this.state;
+    const p2 = (n) => String(n).padStart(2, '0');
+    const d = new Date();
+    const offB = { bg: '#161A20', bd: '#2A3038', fg: '#C9CED6' };
+    const muteRing = () => { this.stopRing(); return { sound: false }; };
+    const stopThen = (s) => () => { this.stopRing(); this.setState({ ...s, listen: false, talk: false }); };
+    return {
+      soundOn: on,
+      soundOff: !on,
+      soundLabel: on ? 'Som ativo' : 'Ativar som',
+      soundBg: on ? '#13261A' : '#2E2410',
+      soundBd: on ? '#1F4A2E' : '#5A4415',
+      soundFg: on ? '#86EFAC' : '#FDE68A',
+      toggleSound: () => this.toggleSound(),
+      clock: p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()),
+      listen, talk,
+      lLabel: listen ? 'Ouvindo' : 'Ouvir áudio',
+      lBg: listen ? '#13261A' : offB.bg, lBd: listen ? '#2F6B45' : offB.bd, lFg: listen ? '#86EFAC' : offB.fg,
+      tLabel: talk ? 'Microfone aberto' : 'Falar',
+      tBg: talk ? '#E8EAED' : offB.bg, tBd: talk ? '#E8EAED' : offB.bd, tFg: talk ? '#0E1014' : offB.fg,
+      toggleListen: () => this.setState(listen ? { listen: false } : { listen: true, ...muteRing() }),
+      toggleTalk: () => this.setState(talk ? { talk: false } : { talk: true, listen: true, ...muteRing() }),
+      ringing: phase === 'ringing' || phase === 'confirm',
+      isConfirm: phase === 'confirm',
+      isResult: !!RES[phase],
+      res: RES[phase] || RES.released,
+      secs: String(left).padStart(2, '0'),
+      askOpen: () => this.setState({ phase: 'confirm' }),
+      cancel: () => this.setState({ phase: 'ringing' }),
+      confirm: stopThen({ phase: 'released' }),
+      deny: stopThen({ phase: 'denied' }),
+      reset: () => this.setState({ phase: 'ringing', left: this.total(), listen: false, talk: false }, () => { if (on) this.startRing(); })
+    };
+  }
+}
+</script>
+</body>
+</html>

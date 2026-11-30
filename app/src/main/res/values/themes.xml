@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ac_bg">#0E1014</color>
+    <color name="ac_bg_call">#0A0C0F</color>
+    <color name="ac_green">#22C55E</color>
+
+    <!-- Somente tema escuro. Sem Material/AppCompat: só a janela; a UI é Compose. -->
+    <style name="Theme.AccessControl" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/ac_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/ac_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">@color/ac_green</item>
+    </style>
+
+    <style name="Theme.AccessControl.Call">
+        <item name="android:windowBackground">@color/ac_bg_call</item>
+        <item name="android:navigationBarColor">@color/ac_bg_call</item>
+    </style>
+</resources>

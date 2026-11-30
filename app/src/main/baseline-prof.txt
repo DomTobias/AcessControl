@@ -1,0 +1,12 @@
+# Baseline Profile inicial (regras escritas à mão). Caminhos críticos:
+# abrir o app → Início, e notificação → tela de chamada.
+# Gerar um perfil medido com Macrobenchmark substitui este arquivo (ver docs/08-desempenho.md).
+HSPLbr/com/accesscontrol/AcApp;->**(**)**
+HSPLbr/com/accesscontrol/di/**;->**(**)**
+HSPLbr/com/accesscontrol/ui/**;->**(**)**
+HSPLbr/com/accesscontrol/call/**;->**(**)**
+HSPLbr/com/accesscontrol/media/**;->**(**)**
+HSPLbr/com/accesscontrol/sip/**;->**(**)**
+HSPLbr/com/accesscontrol/security/**;->**(**)**
+HSPLbr/com/accesscontrol/history/**;->**(**)**
+Lbr/com/accesscontrol/**;

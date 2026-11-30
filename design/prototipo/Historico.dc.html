@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Access Control — Histórico do setor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B0D10}
+a{color:#22C55E}a:hover{color:#4ADE80}
+button{font-family:inherit}
+.ac-scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0E1014; color: #E8EAED; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="padding: 28px 22px 14px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', Inter, sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.4px">Histórico</h1>
+        <span style="font-size: 13px; color: #9AA1AC">Porta do RH · ramal 101</span>
+      </div>
+      <button type="button" aria-label="Filtrar por período" style="width: 44px; height: 44px; border-radius: 13px; background: #161A20; border: 1px solid #2A3038; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9CED6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+      </button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <div style="padding: 12px; background: #161A20; border: 1px solid #232830; border-radius: 14px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #4ADE80">{{ nOk }}</span>
+        <span style="font-size: 12px; color: #9AA1AC">Autorizados</span>
+      </div>
+      <div style="padding: 12px; background: #161A20; border: 1px solid #232830; border-radius: 14px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #F87171">{{ nNo }}</span>
+        <span style="font-size: 12px; color: #9AA1AC">Negados</span>
+      </div>
+      <div style="padding: 12px; background: #161A20; border: 1px solid #232830; border-radius: 14px; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-family: 'Space Grotesk', Inter, sans-serif; font-size: 22px; font-weight: 700; color: #C9CED6">{{ nExp }}</span>
+        <span style="font-size: 12px; color: #9AA1AC">Expirados</span>
+      </div>
+    </div>
+    <div style="display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none">
+      <sc-for list="{{ filtros }}" as="f" hint-placeholder-count="4">
+        <button type="button" onClick="{{ f.pick }}" style="flex-shrink: 0; height: 40px; padding: 0 16px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid {{ f.bd }}; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <div class="ac-scroll" style="flex-grow: 1; overflow-y: auto; padding: 4px 22px 24px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none">
+    <sc-for list="{{ itens }}" as="h" hint-placeholder-count="8">
+      <div style="display: flex; gap: 12px; padding: 14px; background: #161A20; border: 1px solid #232830; border-radius: 16px">
+        <div style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: {{ h.bg }}; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: {{ h.fg }}">{{ h.sym }}</div>
+        <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <span style="font-size: 15px; font-weight: 600">Porta do RH</span>
+            <span style="padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; background: {{ h.bg }}; color: {{ h.fg }}">{{ h.res }}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9AA1AC">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"></path></svg>
+            <span>{{ h.quem }}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9AA1AC; font-family: 'JetBrains Mono', monospace">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            <span>{{ h.data }} · {{ h.hora }} · chamada {{ h.dur }}</span>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+    <sc-if value="{{ vazio }}" hint-placeholder-val="{{ false }}">
+      <p style="margin: 40px 0; text-align: center; font-size: 14px; color: #9AA1AC">Nenhum registro neste filtro.</p>
+    </sc-if>
+  </div>
+
+  <nav style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 8px 12px 22px; background: #111318; border-top: 1px solid #22272F">
+    <a href="Inicio.dc.html" style="text-decoration: none; color: #9AA1AC; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; font-size: 12px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"></path></svg>Início
+    </a>
+    <a href="Historico.dc.html" style="text-decoration: none; color: #22C55E; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; font-size: 12px; font-weight: 600">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.5 9.5 0 00-6.6 2.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3.5 2"></path></svg>Histórico
+    </a>
+    <a href="Main.dc.html" style="text-decoration: none; color: #9AA1AC; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; font-size: 12px; font-weight: 500">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path><path d="M16 17l5-5-5-5M21 12H9"></path></svg>Sair
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { filtro: 'todos' }; }
+  renderVals() {
+    const R = {
+      ok:  { res: 'Autorizado', sym: '✓', bg: '#13261A', fg: '#4ADE80' },
+      no:  { res: 'Negado',     sym: '✕', bg: '#2A1416', fg: '#F87171' },
+      exp: { res: 'Expirado',   sym: '–', bg: '#22262D', fg: '#C9CED6' }
+    };
+    const base = [
+      { data: '27/11/2026', hora: '13:42', dur: '00:18', r: 'ok' },
+      { data: '27/11/2026', hora: '13:15', dur: '00:24', r: 'no' },
+      { data: '27/11/2026', hora: '12:58', dur: '00:30', r: 'exp' },
+      { data: '27/11/2026', hora: '11:20', dur: '00:09', r: 'ok' },
+      { data: '27/11/2026', hora: '09:47', dur: '00:12', r: 'ok' },
+      { data: '26/11/2026', hora: '18:05', dur: '00:15', r: 'ok' },
+      { data: '26/11/2026', hora: '16:31', dur: '00:21', r: 'no' },
+      { data: '26/11/2026', hora: '14:12', dur: '00:30', r: 'exp' },
+      { data: '26/11/2026', hora: '08:03', dur: '00:07', r: 'ok' }
+    ];
+    const f = this.state.filtro;
+    const itens = base
+      .filter((x) => f === 'todos' || x.r === f)
+      .map((x) => ({ ...x, ...R[x.r], quem: x.r === 'exp' ? 'Chamada não atendida' : 'Responsável: ramal 101 · RH' }));
+    const filtros = [
+      { id: 'todos', label: 'Todos' },
+      { id: 'ok', label: 'Autorizados' },
+      { id: 'no', label: 'Negados' },
+      { id: 'exp', label: 'Expirados' }
+    ].map((o) => {
+      const on = o.id === f;
+      return { ...o, bg: on ? '#E8EAED' : '#161A20', fg: on ? '#0E1014' : '#C9CED6', bd: on ? '#E8EAED' : '#2A3038', pick: () => this.setState({ filtro: o.id }) };
+    });
+    return {
+      itens, filtros, vazio: itens.length === 0,
+      nOk: base.filter((x) => x.r === 'ok').length,
+      nNo: base.filter((x) => x.r === 'no').length,
+      nExp: base.filter((x) => x.r === 'exp').length
+    };
+  }
+}
+</script>
+</body>
+</html>

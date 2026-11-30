@@ -1,0 +1,13 @@
+.gradle/
+build/
+/app/build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+captures/
+/third_party/pjsip/
+/provision*.json
+!/docs/provision.example.json
+logs/*.txt
+/dist/
