@@ -13,6 +13,44 @@ App Android que recebe as chamadas do leitor facial **Intelbras SS 5531 MF EX** 
 | App fechado | serviço em primeiro plano permanente + isenção de bateria (decisão aprovada) |
 | Credenciais | arquivo de provisionamento via ADB, cifrado no Android Keystore |
 
+## Instalação rápida no celular (Windows)
+
+**Você precisa de:** um PC com Windows, o celular com Android 10 ou superior, um cabo USB e os dados do ramal no 3CX (ver [docs/06-configuracao-3cx.md](docs/06-configuracao-3cx.md)).
+
+1. **Baixe este projeto:** botão verde **Code → Download ZIP** no GitHub. Extraia o ZIP. Ou use `git clone https://github.com/DomTobias/AcessControl.git`.
+2. **No celular, ligue a depuração USB:**
+   - *Configurações → Sobre o telefone* → toque **7 vezes** em *Número da versão*;
+   - *Configurações → Sistema → Opções do desenvolvedor* → ligue **Depuração USB**.
+3. **Conecte o celular ao PC** pelo cabo e aceite **"Permitir depuração USB"** na tela do celular.
+4. Na pasta `instalador`, dê **dois cliques em `Instalar.bat`** e responda às perguntas:
+
+   | Pergunta | Onde achar |
+   |---|---|
+   | Versão: **1) Teste** ou **2) Produção** | use **Teste** na fase de testes (grava logs) |
+   | IP do 3CX, porta, ramal, **Authentication ID**, **senha SIP** | 3CX → *Users* → ramal → *IP Phone* → configurar manualmente |
+   | Nome do setor, porta, IP do leitor | o que deve aparecer nas telas |
+   | **Código de abertura** | o mesmo do leitor em *Desbloquear 1 por DTMF* (4 a 9 dígitos) |
+   | **Senha do app** | a senha que o setor vai digitar (ex.: `Rh`) |
+
+5. No celular, entre com o **ramal** e a **senha do app**. Pronto.
+
+O instalador faz tudo sozinho:
+- baixa o ADB do Google se ele não estiver no PC;
+- escolhe o APK certo para o processador do celular;
+- envia a configuração (o app cifra e apaga o arquivo);
+- libera notificações, microfone e chamada em tela cheia;
+- tira o app da otimização de bateria.
+
+Nada com senha fica gravado no PC.
+
+> Celulares Xiaomi, Samsung e Motorola: confira também, nas configurações de bateria do fabricante, "Início automático" / "Sem restrições" para o Access Control.
+
+**Atualizar o app:** rode `Instalar.bat` de novo e responda **N** em "Configurar o celular agora?". A configuração e o histórico continuam no celular.
+
+**Enviar logs de um teste:** dê dois cliques em `instalador\Coletar-Logs.bat`, faça o teste no celular e pressione **Ctrl+C**. O arquivo fica em `logs\`.
+
+Sem Windows? Instale o APK de `instalador/apk/` (`app-arm64-v8a-debug.apk` serve para quase todos os celulares) e siga a seção "Configuração inicial" abaixo.
+
 ## Estrutura
 
 ```

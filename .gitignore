@@ -11,3 +11,8 @@ captures/
 !/docs/provision.example.json
 logs/*.txt
 /dist/
+
+# Instalador: ADB baixado automaticamente, APKs do emulador e configurações locais
+/instalador/platform-tools/
+/instalador/apk/*x86_64*
+/instalador/provision.json
